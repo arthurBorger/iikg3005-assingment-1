@@ -1,8 +1,23 @@
+# Private files
+connect.sh
+task.md
+
 # Environment variables
 .env
 
-# CLI scirpt
-connect.sh
-# Terraform state files
+# Terraform-generated files and directories
+.terraform/
+.terraform.lock.hcl
+
 *.tfstate
-*.tfstate.backup
+*.tfstate.*
+crash.log
+.terraformrc
+terraform.rc
+
+# Sensitive variable files
+*.tfvars
+*.tfvars.json
+
+# Terraform plan files
+*.tfplan
