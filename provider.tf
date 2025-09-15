@@ -1,0 +1,24 @@
+terraform {
+  required_version = ">= 0.14.0"
+
+  backend "http" {
+    address        = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30826/terraform/state/backend"
+    lock_address   = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30826/terraform/state/backend/lock"
+    unlock_address = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30826/terraform/state/backend/lock"
+    username       = "arthurbt"
+    lock_method    = "POST"
+    unlock_method  = "DELETE"
+    retry_wait_min = "5"
+  }
+
+  required_providers {
+    openstack = {
+      source  = "terraform-provider-openstack/openstack"
+      version = "~> 3"
+    }
+  }
+}
+
+# Configure the OpenStack Provider
+provider "openstack" {
+}

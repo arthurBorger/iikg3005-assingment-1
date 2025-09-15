@@ -1,0 +1,8 @@
+# Environment variables
+.env
+
+# CLI scirpt
+connect.sh
+# Terraform state files
+*.tfstate
+*.tfstate.backup
