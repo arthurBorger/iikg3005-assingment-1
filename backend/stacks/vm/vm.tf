@@ -1,10 +1,11 @@
-# Keypair
-resource "openstack_compute_keypair_v2" "localKey" {
+module "keypair" {
+  source = "../../modules/keypair"
   name = "my-keypair"
-  public_key  = file("~/.ssh/id_rsa.pub")
+  public_key_location = "~/.ssh/id_rsa.pub"
 }
 
-module "ssh_sg" {
+
+module "security_group" {
   source      = "../../modules/security_group"
   name        = "ssh"
   description = "Allow SSH"
@@ -20,7 +21,7 @@ resource "openstack_networking_floatingip_associate_v2" "fip_association" {
 # Port on your internal network (attach SGs here)
 resource "openstack_networking_port_v2" "vm_port" {
   network_id         = data.terraform_remote_state.network.outputs.tfnetwork_internal_id
-  security_group_ids = [openstack_networking_secgroup_v2.ssh.id]
+  security_group_ids = [module.security_group.id]
 
   fixed_ip {
     subnet_id = element(values(data.terraform_remote_state.network.outputs.subnets)[*].id, 0)
@@ -29,11 +30,11 @@ resource "openstack_networking_port_v2" "vm_port" {
 
 # Rocky Linux 8.10 x86_64
 resource "openstack_compute_instance_v2" "basic" {
-  name            = "basic"
+  name            = var.name
   image_id = var.image_id
   flavor_name = var.flavor_name
-  key_pair        = openstack_compute_keypair_v2.localKey.name
-  security_groups = [openstack_networking_secgroup_v2.ssh.name, "default"]
+  key_pair        = module.keypair.name
+  security_groups = [module.security_group.id, "default"]
   network {
     port = openstack_networking_port_v2.vm_port.id
   }

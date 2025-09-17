@@ -23,6 +23,7 @@ terraform {
 provider "openstack" {
 }
 
+# Get outputs from the network stack
 data "terraform_remote_state" "network" {
   backend = "http"
   config = {

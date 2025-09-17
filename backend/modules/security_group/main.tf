@@ -5,7 +5,7 @@ resource "openstack_networking_secgroup_v2" "ssh" {
 }
 
 # Security group rule for SSH
-resource "openstack_networking_secgroup_rule_v2" "secgroup_rule_1" {
+resource "openstack_networking_secgroup_rule_v2" "security_group_rule" {
   direction         = "ingress"
   ethertype         = "IPv4"
   protocol          = "tcp"
