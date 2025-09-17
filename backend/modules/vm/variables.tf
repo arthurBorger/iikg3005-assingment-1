@@ -1,0 +1,67 @@
+# VM configuration
+# Image ID for the VM
+variable "image_id" {
+  type        = string
+  description = <<EOT
+The image ID to use when creating the resource.
+Defaults to "Kali Linux 2023.3 xfce amd64" image.
+Override if you need another image.
+EOT
+  default = "76349b6b-77f7-4093-bfe9-dc0d6912c9d4"
+}
+
+variable "flavor_name" {
+  type        = string
+  description = <<EOT
+  flavor is basically a template that defines the compute, 
+  memory, and storage capacity of a virtual machine (instance).
+  EOT
+  default = "sx3.8c32r"
+}
+
+variable "name" {
+  description = "Name of the VM"
+  type        = string
+  default     = "basic"
+}
+
+variable "network_id" {
+  description = "ID of the network to attach the VM to"
+  type        = string
+  default     = ""
+}
+
+variable "security_group_ids" {
+  description = "List of security group IDs to attach to the VM"
+  type        = list(string)
+  default     = []
+}
+
+variable "subnet_id" {
+  description = "ID of the subnet to attach the VM to"
+  type        = string
+}
+
+variable "keypair_name" {
+  description = "Name of the keypair to use for the VM"
+  type        = string
+  default     = "my-keypair" 
+}
+
+
+variable "floating_ip" {
+  description = "Floating IP to associate with the VM"
+  type        = string
+}
+
+/*
+variable "port_id" {
+  description = "Port ID to associate with the floating IP"
+  type        = string
+
+}
+variable "vm_port_id" {
+  description = "ID of the port to attach to the VM"
+  type        = string
+}
+*/
