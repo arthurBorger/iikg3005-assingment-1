@@ -2,9 +2,9 @@ terraform {
   required_version = ">= 0.14.0"
 
   backend "http" {
-    address        = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30922/terraform/state/backend_vm"
-    lock_address   = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30922/terraform/state/backend_vm/lock"
-    unlock_address = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30922/terraform/state/backend_vm/lock"
+    address        = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30922/terraform/state/backend_frontend"
+    lock_address   = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30922/terraform/state/backend_frontend/lock"
+    unlock_address = "https://gitlab.stud.idi.ntnu.no/api/v4/projects/30922/terraform/state/backend_frontend/lock"
     username       = "arthurbt"
     lock_method    = "POST"
     unlock_method  = "DELETE"
@@ -18,12 +18,6 @@ terraform {
     }
   }
 }
-
-# Configure the OpenStack Provider
-provider "openstack" {
-}
-
-# Get outputs from the network stack
 data "terraform_remote_state" "network" {
   backend = "http"
   config = {

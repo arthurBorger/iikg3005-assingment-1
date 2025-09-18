@@ -35,7 +35,7 @@ module "virtual_machine" {
   cloudinit = data.cloudinit_config.setup.rendered
   source      = "../../modules/vm"
   image_id = "c06c729c-ffe7-4ee5-8b4e-3ff4dff22809"
-  network_id = data.terraform_remote_state.network.outputs.tfnetwork_internal_id
+  network_id =  data.terraform_remote_state.network.outputs.tfnetwork_internal_id
   security_group_ids = [module.ssh_security_group.id, module.http_security_group.id]
   subnet_id = element(values(data.terraform_remote_state.network.outputs.subnets)[*].id, 0)
   keypair_name = module.keypair.name
