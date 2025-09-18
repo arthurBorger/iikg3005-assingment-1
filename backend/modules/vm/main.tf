@@ -22,5 +22,6 @@ resource "openstack_compute_instance_v2" "vm" {
   network {
     port = openstack_networking_port_v2.vm_port.id
   }
+  user_data = var.cloudinit
 }
 

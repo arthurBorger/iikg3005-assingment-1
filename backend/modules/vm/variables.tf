@@ -54,14 +54,8 @@ variable "floating_ip" {
   type        = string
 }
 
-/*
-variable "port_id" {
-  description = "Port ID to associate with the floating IP"
+variable "cloudinit" {
+  description = "Cloud-init configuration for the VM"
   type        = string
-
+  default     = ""
 }
-variable "vm_port_id" {
-  description = "ID of the port to attach to the VM"
-  type        = string
-}
-*/

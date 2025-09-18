@@ -11,8 +11,14 @@ variable "description" {
   default     = "Allow SSH access"
 }
 
-variable "port" {
-  description = "Port to open"
+variable "port_range_min" {
+  description = "Port to open, minimum"
   type        = number
   default     = 22
+}
+
+variable "port_range_max" {
+  description = "Port to open, maximum"
+  type        = number
+  default     = 80
 }
