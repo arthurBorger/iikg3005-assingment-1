@@ -5,7 +5,30 @@ TFVARS       := terraform.tfvars
 NETWORK  := ./backend/stacks/network
 FRONTEND := ./backend/stacks/frontend
 
+# Local terraform stacks
+# Network stack
+init-network:
+	terraform -chdir=$(NETWORK) init
+apply-network:
+	terraform -chdir=$(NETWORK) apply -var-file=$(TFVARS)
+plan-network:
+	terraform -chdir=$(NETWORK) plan -var-file=$(TFVARS)
+destroy-network:
+	terraform -chdir=$(NETWORK) destroy -var-file=$(TFVARS)
+# Frontend stack
+init-frontend:
+	terraform -chdir=$(FRONTEND) init
 
+apply-frontend:
+	terraform -chdir=$(FRONTEND) apply
+
+plan-frontend:
+	terraform -chdir=$(FRONTEND) plan
+
+destroy-frontend:
+	terraform -chdir=$(FRONTEND) destroy
+
+# All terraform stacks
 init-all:
 	terraform -chdir=$(NETWORK) init
 	terraform -chdir=$(FRONTEND) init
