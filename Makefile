@@ -4,6 +4,7 @@
 TFVARS       := terraform.tfvars
 NETWORK  := ./backend/stacks/network
 FRONTEND := ./backend/stacks/frontend
+DATABASE := ./backend/stacks/database
 
 # Local terraform stacks
 # Network stack
@@ -15,24 +16,36 @@ plan-network:
 	terraform -chdir=$(NETWORK) plan -var-file=$(TFVARS)
 destroy-network:
 	terraform -chdir=$(NETWORK) destroy -var-file=$(TFVARS)
+validate-network:
+	terraform -chdir=$(NETWORK) validate
 # Frontend stack
 init-frontend:
 	terraform -chdir=$(FRONTEND) init
-
 apply-frontend:
 	terraform -chdir=$(FRONTEND) apply
-
 plan-frontend:
 	terraform -chdir=$(FRONTEND) plan
-
 destroy-frontend:
 	terraform -chdir=$(FRONTEND) destroy
+validate-frontend:
+	terraform -chdir=$(FRONTEND) validate
 
+# Database stack
+init-database:
+	terraform -chdir=$(DATABASE) init
+apply-database:
+	terraform -chdir=$(DATABASE) apply
+plan-database:
+	terraform -chdir=$(DATABASE) plan
+destroy-database:
+	terraform -chdir=$(DATABASE) destroy
+validate-database:
+	terraform -chdir=$(DATABASE) validate
 # All terraform stacks
 init-all:
 	terraform -chdir=$(NETWORK) init
 	terraform -chdir=$(FRONTEND) init
-
+	terraform -chdir=$(DATABASE) init
 plan-all:
 
 	echo "By running this command, you will apply changes to the network stack!"
@@ -45,15 +58,18 @@ plan-all:
 	terraform -chdir=$(NETWORK) plan -var-file=$(TFVARS)
 	terraform -chdir=$(NETWORK) apply -var-file=$(TFVARS)
 	terraform -chdir=$(FRONTEND) plan
+	terraform -chdir=$(DATABASE) plan
 
 apply-all:
 	terraform -chdir=$(NETWORK) apply -var-file=$(TFVARS)
 	terraform -chdir=$(FRONTEND) apply
+	terraform -chdir=$(DATABASE) apply
 
 destroy-all:
 	terraform -chdir=$(FRONTEND) destroy
 	terraform -chdir=$(NETWORK) destroy -var-file=$(TFVARS)
-
+	terraform -chdir=$(DATABASE) destroy
 validate-all:
 	terraform -chdir=$(FRONTEND) validate
 	terraform -chdir=$(NETWORK) validate
+	terraform -chdir=$(DATABASE) validate

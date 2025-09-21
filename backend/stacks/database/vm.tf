@@ -1,0 +1,44 @@
+module "ssh_security_group" {
+  source      = "../../modules/security_group"
+  name        = "ssh"
+  description = "Allow SSH"
+  port_range_min = 22
+  port_range_max = 22
+}
+
+module "http_security_group" {
+  source      = "../../modules/security_group"
+  name        = "ssh"
+  description = "Allow SSH"
+  port_range_min = 80
+  port_range_max = 80
+}
+data "cloudinit_config" "setup" {
+  gzip          = false
+  base64_encode = false
+  part {
+    filename     = "cloud-config.yaml"
+    content_type = "text/cloud-config"
+
+    content = file("${path.module}/cloud-config.yaml")
+  }
+}
+
+module "virtual_machine" {
+  name = "backend"
+  cloudinit = data.cloudinit_config.setup.rendered
+  source      = "../../modules/vm"
+  image_id = "c06c729c-ffe7-4ee5-8b4e-3ff4dff22809"
+  network_id =  data.terraform_remote_state.network.outputs.tfnetwork_internal_id
+  security_group_ids = [module.ssh_security_group.id, module.http_security_group.id]
+  subnet_id = element(values(data.terraform_remote_state.network.outputs.subnets)[*].id, 0)
+  keypair_name = "my-keypair"
+  floating_ip = data.terraform_remote_state.network.outputs.fip_address
+  enable_volume = false
+}
+
+output "floating_ip_backend" {
+  description = "The public floating IP address assigned to the VM"
+  value       = "Floating IP for ${module.virtual_machine.name}: ${module.virtual_machine.floating_ip}"
+}
+

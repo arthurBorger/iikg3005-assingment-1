@@ -1,5 +1,3 @@
-# VM configuration
-# Image ID for the VM
 variable "image_id" {
   type        = string
   description = <<EOT

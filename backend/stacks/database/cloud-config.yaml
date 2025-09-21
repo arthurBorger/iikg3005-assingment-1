@@ -1,0 +1,12 @@
+#cloud-config
+package_update: true 
+# Install and configure nginx
+packages:
+  - nginx
+package_reboot_if_required: true
+
+# Enable and start nginx service
+runcmd:
+  - echo "Database" > /var/www/html/index.html
+  - systemctl enable nginx
+  - systemctl start nginx

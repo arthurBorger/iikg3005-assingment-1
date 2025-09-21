@@ -32,6 +32,7 @@ data "cloudinit_config" "setup" {
 }
 
 module "virtual_machine" {
+  name = "frontend"
   cloudinit = data.cloudinit_config.setup.rendered
   source      = "../../modules/vm"
   image_id = "c06c729c-ffe7-4ee5-8b4e-3ff4dff22809"
@@ -40,18 +41,10 @@ module "virtual_machine" {
   subnet_id = element(values(data.terraform_remote_state.network.outputs.subnets)[*].id, 0)
   keypair_name = module.keypair.name
   floating_ip = data.terraform_remote_state.network.outputs.fip_address
-  enable_volume = true
+  enable_volume = false
 }
 
-/*
-module "frontend_volume" {
-  source = "../../modules/persistent_storage"
-  name   = "frontend_volume"
-  size   = 1
+output "floating_ip_frontend" {
+  description = "The public floating IP address assigned to the VM"
+  value       = "Floating IP for ${module.virtual_machine.name}: ${module.virtual_machine.floating_ip}"
 }
-
-resource "openstack_compute_volume_attach_v2" "volume_attachment" {
-  instance_id = module.virtual_machine.id
-  volume_id   = module.frontend_volume.id
-}
-*/
