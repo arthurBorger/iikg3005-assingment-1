@@ -59,3 +59,10 @@ variable "cloudinit" {
   type        = string
   default     = ""
 }
+
+variable "enable_volume" {
+  description = "Enable volume attachment"
+  type        = bool
+  default     = false
+  
+}

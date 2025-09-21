@@ -40,23 +40,18 @@ module "virtual_machine" {
   subnet_id = element(values(data.terraform_remote_state.network.outputs.subnets)[*].id, 0)
   keypair_name = module.keypair.name
   floating_ip = data.terraform_remote_state.network.outputs.fip_address
+  enable_volume = true
 }
 
+/*
 module "frontend_volume" {
   source = "../../modules/persistent_storage"
   name   = "frontend_volume"
   size   = 1
 }
 
-/*
-resource "openstack_compute_instance_v2" "instance_with_volume" {
-  name            = "instance_with_volume"
-  security_groups = [module.ssh_security_group.id, module.http_security_group.id]
-}
-*/
-
-
 resource "openstack_compute_volume_attach_v2" "volume_attachment" {
   instance_id = module.virtual_machine.id
   volume_id   = module.frontend_volume.id
 }
+*/

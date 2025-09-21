@@ -13,6 +13,7 @@ resource "openstack_networking_port_v2" "vm_port" {
   }
 }
 
+# Server (VM) instance
 resource "openstack_compute_instance_v2" "vm" {
   name            = var.name
   image_id = var.image_id
@@ -24,3 +25,17 @@ resource "openstack_compute_instance_v2" "vm" {
   user_data = var.cloudinit
 }
 
+# Volume attachment
+module "frontend_volume" {
+  source = "../../modules/persistent_storage"
+  count  = var.enable_volume ? 1 : 0
+  name   = "frontend_volume"
+  size   = 1
+}
+
+# Attach volume to the instance if enabled
+resource "openstack_compute_volume_attach_v2" "volume_attachment" {
+  count       = var.enable_volume ? 1 : 0
+  instance_id = openstack_compute_instance_v2.vm.id
+  volume_id   = module.frontend_volume[0].id
+}
