@@ -62,5 +62,10 @@ variable "enable_volume" {
   description = "Enable volume attachment"
   type        = bool
   default     = false
-  
 }
+/*
+variable "external_network_name" {
+  description = "Name of the external network"
+  type = string
+}
+*/

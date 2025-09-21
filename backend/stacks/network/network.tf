@@ -1,8 +1,9 @@
 # Allocate a floating IP from that network 
+/*
 resource "openstack_networking_floatingip_v2" "fip" {
   pool = data.openstack_networking_network_v2.ntnu_internal.name
 }
-
+*/
 # Internal network
 resource "openstack_networking_network_v2" "tfnetwork_internal" {
   name = var.network_name

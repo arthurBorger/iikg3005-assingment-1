@@ -10,7 +10,7 @@ output "ip" {
 
 output "floating_ip" {
   description = "The floating IP address associated with the VM"
-  value = openstack_networking_floatingip_associate_v2.fip_association.floating_ip
+  value = openstack_networking_floatingip_v2.fip_association.address
 }
 
 output "name" {

@@ -1,8 +1,3 @@
-# Associate the floating IP to the instance
-resource "openstack_networking_floatingip_associate_v2" "fip_association" {
-  floating_ip = var.floating_ip
-  port_id     = openstack_compute_instance_v2.vm.network[0].port    
-}
 
 # Port on your internal network (attach SGs here)
 resource "openstack_networking_port_v2" "vm_port" {
@@ -11,6 +6,12 @@ resource "openstack_networking_port_v2" "vm_port" {
   fixed_ip {
     subnet_id = var.subnet_id
   }
+}
+
+# Associate the floating IP to the instance
+resource "openstack_networking_floatingip_v2" "fip_association" {
+  pool    = "ntnu-internal"
+  port_id = openstack_networking_port_v2.vm_port.id
 }
 
 # Server (VM) instance
