@@ -7,6 +7,6 @@ package_reboot_if_required: true
 
 # Enable and start nginx service
 runcmd:
-  - echo "Hello, World!" > /var/www/html/index.html
+  - echo "Frontend" > /var/www/html/index.html
   - systemctl enable nginx
   - systemctl start nginx
