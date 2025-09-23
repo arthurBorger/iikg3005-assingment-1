@@ -1,9 +1,4 @@
-# Allocate a floating IP from that network 
-/*
-resource "openstack_networking_floatingip_v2" "fip" {
-  pool = data.openstack_networking_network_v2.ntnu_internal.name
-}
-*/
+
 # Internal network
 resource "openstack_networking_network_v2" "tfnetwork_internal" {
   name = var.network_name
@@ -38,4 +33,19 @@ resource "openstack_networking_router_interface_v2" "router_interfaces" {
 
   router_id = openstack_networking_router_v2.tfnetwork.id
   subnet_id = each.value.id
+}
+
+# Load balancer security group
+module "lb_security_group" {
+  source      = "../../modules/security_group"
+  name        = "loadbalancer_security_group"
+  description = ""
+  port_range_min = 8080
+  port_range_max = 8080
+}
+
+module "loadbalancer" {
+  source      = "../../modules/loadbalancer"
+  security_group_rule_id = module.lb_security_group.id
+  subnet_id = openstack_networking_subnet_v2.subnets["subnet10"].id
 }

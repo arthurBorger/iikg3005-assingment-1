@@ -1,8 +1,10 @@
+/*
 # Outputs for the floating IP address.
 output "fip_address" {
   value       = openstack_networking_floatingip_v2.fip.address
   description = "Public floating IP assigned by OpenStack"
 }
+*/
 
 # Output the ID of the internal network
 output "tfnetwork_internal_id" {
