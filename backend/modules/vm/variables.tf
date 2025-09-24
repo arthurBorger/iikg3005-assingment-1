@@ -67,3 +67,9 @@ variable "enable_lb" {
 variable "lb_service_name" {
   description = "Name of the service to be put behind lb"
 }
+
+variable "subnet_name" {
+  description = "The name or key of the subnet"
+  type = string
+  default = "subnet10"
+}
