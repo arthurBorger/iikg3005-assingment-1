@@ -1,3 +1,6 @@
+data "openstack_networking_subnet_v2" "subnet" {
+  name = "subnet10"
+}
 
 # Port on your internal network (attach SGs here)
 resource "openstack_networking_port_v2" "vm_port" {
@@ -41,6 +44,7 @@ resource "openstack_compute_volume_attach_v2" "volume_attachment" {
   volume_id   = module.frontend_volume[0].id
 }
 
+/*
 # Load balancer security group
 module "lb_security_group" {
   source      = "../../modules/security_group"
@@ -49,12 +53,14 @@ module "lb_security_group" {
   port_range_min = 8080
   port_range_max = 8080
 }
+*/
 
 # Load balancer
 module "loadbalancer" {
   source      = "../../modules/loadbalancer"
-  enable = var.enable_lb
-  security_group_rule_id = module.lb_security_group.id
-  subnet_id = openstack_networking_subnet_v2.subnets["subnet10"].id
-  lb_service_name = "frontend"
+  count = var.enable_lb ? 1 : 0
+  # security_group_rule_id = module.lb_security_group.id
+  subnet_id = data.openstack_networking_subnet_v2.subnet.id
+  lb_service_name = var.lb_service_name
+  address = openstack_networking_floatingip_v2.fip_association.address
 }

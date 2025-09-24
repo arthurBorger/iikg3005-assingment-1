@@ -57,9 +57,13 @@ variable "enable_volume" {
   type        = bool
   default     = false
 }
-/*
-variable "external_network_name" {
-  description = "Name of the external network"
-  type = string
+
+variable "enable_lb" {
+  description = "Enable load balancing"
+  type = bool
+  default = false
 }
-*/
+
+variable "lb_service_name" {
+  description = "Name of the service to be put behind lb"
+}

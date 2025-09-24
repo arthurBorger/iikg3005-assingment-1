@@ -32,15 +32,15 @@ resource "openstack_lb_pool_v2" "pool" {
 
 resource "openstack_lb_monitor_v2" "monitor" {
   pool_id     = openstack_lb_pool_v2.pool.id
-  type        = "PING"   # If you switch to HTTP later, you can drop ICMP on backends
+  type        = "HTTP"
   delay       = 20
   timeout     = 10
   max_retries = 5
 }
 
-
-resource "openstack_lb_member_v2" "members" {
+resource "openstack_lb_member_v2" "member" {
   pool_id       = openstack_lb_pool_v2.pool.id
   name          = var.lb_service_name
   protocol_port = 8080
+  address = var.address
 }

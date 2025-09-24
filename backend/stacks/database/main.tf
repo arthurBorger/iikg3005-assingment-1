@@ -34,6 +34,8 @@ module "virtual_machine" {
   subnet_id = element(values(data.terraform_remote_state.network.outputs.subnets)[*].id, 0)
   keypair_name = "my-keypair"
   enable_volume = false
+  enable_lb = false
+  lb_service_name = ""
 }
 
 output "floating_ip_backend" {
