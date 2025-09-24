@@ -35,17 +35,23 @@ resource "openstack_networking_router_interface_v2" "router_interfaces" {
   subnet_id = each.value.id
 }
 
+/* TODO Move to VM
 # Load balancer security group
 module "lb_security_group" {
   source      = "../../modules/security_group"
   name        = "loadbalancer_security_group"
-  description = ""
+  description = "Security group for load balancer"
   port_range_min = 8080
   port_range_max = 8080
 }
 
+# Load balancer
 module "loadbalancer" {
   source      = "../../modules/loadbalancer"
+  enable = true
   security_group_rule_id = module.lb_security_group.id
   subnet_id = openstack_networking_subnet_v2.subnets["subnet10"].id
+  lb_service_name = "frontend"
 }
+
+*/

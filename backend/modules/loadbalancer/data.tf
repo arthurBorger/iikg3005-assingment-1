@@ -11,9 +11,11 @@ data "terraform_remote_state" "network" {
   }
 }
 
+/*
 # subnet to hold load balancer
 data "openstack_networking_subnet_v2" "vip_subnet" {
   subnet_id = data.terraform_remote_state.network.outputs.subnets["subnet10"].id
 
   depends_on = [ data.terraform_remote_state.network ]
 }
+*/

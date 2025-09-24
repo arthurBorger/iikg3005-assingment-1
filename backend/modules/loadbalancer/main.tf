@@ -37,3 +37,10 @@ resource "openstack_lb_monitor_v2" "monitor" {
   timeout     = 10
   max_retries = 5
 }
+
+
+resource "openstack_lb_member_v2" "members" {
+  pool_id       = openstack_lb_pool_v2.pool.id
+  name          = var.lb_service_name
+  protocol_port = 8080
+}

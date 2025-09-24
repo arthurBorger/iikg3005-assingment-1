@@ -15,8 +15,8 @@ module "ssh_security_group" {
 
 module "http_security_group" {
   source      = "../../modules/security_group"
-  name        = "ssh"
-  description = "Allow SSH"
+  name        = "http"
+  description = "Open ports for http"
   port_range_min = 80
   port_range_max = 80
 }
@@ -40,9 +40,8 @@ module "virtual_machine" {
   security_group_ids = [module.ssh_security_group.id, module.http_security_group.id]
   subnet_id = element(values(data.terraform_remote_state.network.outputs.subnets)[*].id, 0)
   keypair_name = module.keypair.name
-  floating_ip = data.terraform_remote_state.network.outputs.fip_address
   enable_volume = false
-}
+  }
 
 output "floating_ip_frontend" {
   description = "The public floating IP address assigned to the VM"

@@ -46,12 +46,6 @@ variable "keypair_name" {
   default     = "my-keypair" 
 }
 
-
-variable "floating_ip" {
-  description = "Floating IP to associate with the VM"
-  type        = string
-}
-
 variable "cloudinit" {
   description = "Cloud-init configuration for the VM"
   type        = string

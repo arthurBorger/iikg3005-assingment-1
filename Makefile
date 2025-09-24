@@ -62,8 +62,8 @@ apply-all:
 	terraform -chdir=$(DATABASE) apply
 destroy-all:
 	terraform -chdir=$(FRONTEND) destroy
-	terraform -chdir=$(NETWORK) destroy -var-file=$(TFVARS)
 	terraform -chdir=$(DATABASE) destroy
+	terraform -chdir=$(NETWORK) destroy -var-file=$(TFVARS)
 validate-all:
 	terraform -chdir=$(FRONTEND) validate
 	terraform -chdir=$(NETWORK) validate
