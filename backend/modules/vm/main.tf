@@ -1,7 +1,8 @@
+/*
 data "openstack_networking_subnet_v2" "subnet" {
   name = var.subnet_name
 }
-
+*/ 
 # Port on your internal network (attach SGs here)
 resource "openstack_networking_port_v2" "vm_port" {
   network_id = var.network_id
@@ -44,6 +45,7 @@ resource "openstack_compute_volume_attach_v2" "volume_attachment" {
   volume_id   = module.attatchment_volume[0].id
 }
 
+/* 
 # Load balancer
 module "loadbalancer" {
   source      = "../../modules/loadbalancer"
@@ -52,3 +54,4 @@ module "loadbalancer" {
   lb_service_name = var.lb_service_name
   address = openstack_networking_floatingip_v2.fip_association.address
 }
+*/

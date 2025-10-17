@@ -1,3 +1,25 @@
+# Assignment 1
+This project is part the mandatory assignment 1 in *Infrastructure as Code* (IIKG3005).  
+# Stacks
+This project uses stacks, the reason for this was to make it simpler for the user to make changes to the different stacks and to embrace loose coupling. This enables the `network`, `frontend` and `database` to be initialized indepentedently, to some extent. Both the `frontend` and `database` of the application are dependent on the `network` stack. 
+# Modules
+This project uses modules, which have been done for a few reasons. "Do not repeat yourself" (DRY) makes the code more modular since we do not have to repeat code. Abstraction lets us hide complexity, which improves readbility, makes ur code less error prone, improves reusability and maintainability. Overall, this approach should make the project more consistent, scalable, and easier to manage.
+
+## keypair
+Generates a keypair to be used within project.
+
+## loadbalancer
+Configures a load balancer, which distributes incoming HTTP traffic on port 8080 across a virtual machine.
+
+## persistent_storage
+Configures a persistent storage using openstack block storage.
+
+## storage_container
+Configures a storage container using `openstack_objectstorage_container_v1`. 
+
+## vm
+A module for configuring a virtual machine. Here you can enable volumes for the vm and enable load balancing for the virtual machine to use.
+
 # Prerequisits
 To make running the application simpler, you shold ensure that you have `make` installed.
 
@@ -89,27 +111,5 @@ By running ```terraform apply```, it applies the changes in your plan.
 ## Terraform destroy
 The ```terraform``` destroy command deprovisions all objects managed by a Terraform configuration.
 
-# Modules
-This project uses different modules, which helps the code become more modular
-
-## keypair
-Generates a keypair to be used within project.
-
-## loadbalancer
-Configures a load balancer, which distributes incoming HTTP traffic on port 8080 across a virtual machine.
-
-## persistent_storage
-Configures a persistent storage using openstack block storage.
-
-## storage_container
-Configures a storage container using `openstack_objectstorage_container_v1`. 
-
-## vm
-A module for configuring a virtual machine. Here you can enable volumes for the vm and enable load balancing for the virtual machine to use.
-
-# Notes
-## The use of stacks
-This project uses stacks, the reason for this was to make it simpler for the user to make changes to the different stacks. However this have some short commings.
-
-## Not functiong parts of the program
-Due to technical difficulties the load balancer is not being properly applied as it should and shows an error in openstack.
+# Not functiong parts of the program
+Due to technical difficulties the load balancer is not being properly applied as it should and shows an `error` in openstack.
